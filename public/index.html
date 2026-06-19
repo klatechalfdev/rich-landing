@@ -1,0 +1,755 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RICH — Technician Approved</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,400;0,600;0,700;0,800;0,900;1,700&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --green: #a8d416;
+      --green-dark: #7aa00e;
+      --black: #0a0a0a;
+      --dark: #111111;
+      --card: #181818;
+      --gray: #888888;
+      --light-gray: #cccccc;
+      --white: #ffffff;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Barlow', sans-serif;
+      background-color: var(--black);
+      color: var(--white);
+      overflow-x: hidden;
+    }
+
+    /* NAV */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 16px 40px;
+      background: rgba(10,10,10,0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(168,212,22,0.15);
+    }
+
+    nav img.nav-logo {
+      height: 42px;
+      width: auto;
+    }
+
+    nav .nav-tagline img {
+      height: 28px;
+      width: auto;
+    }
+
+    nav a.nav-cta {
+      background: var(--green);
+      color: var(--black);
+      font-family: 'Barlow Condensed', sans-serif;
+      font-weight: 800;
+      font-size: 13px;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      padding: 10px 22px;
+      text-decoration: none;
+      clip-path: polygon(8px 0%, 100% 0%, calc(100% - 8px) 100%, 0% 100%);
+    }
+
+    nav a.nav-cta:hover { background: #c4f020; }
+
+    /* HERO */
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      padding: 120px 40px 80px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero::before {
+      content: '';
+      position: absolute;
+      top: -200px; right: -200px;
+      width: 700px; height: 700px;
+      background: radial-gradient(circle, rgba(168,212,22,0.12) 0%, transparent 70%);
+      pointer-events: none;
+    }
+
+    .hero::after {
+      content: '';
+      position: absolute;
+      bottom: -150px; left: -150px;
+      width: 500px; height: 500px;
+      background: radial-gradient(circle, rgba(168,212,22,0.06) 0%, transparent 70%);
+      pointer-events: none;
+    }
+
+    .hero-content {
+      max-width: 1200px;
+      margin: 0 auto;
+      width: 100%;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 60px;
+      align-items: center;
+    }
+
+    .hero-left .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(168,212,22,0.12);
+      border: 1px solid rgba(168,212,22,0.3);
+      color: var(--green);
+      font-family: 'Barlow Condensed', sans-serif;
+      font-weight: 700;
+      font-size: 12px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      padding: 6px 14px;
+      margin-bottom: 24px;
+    }
+
+    .hero-left .badge span { display: inline-block; width: 6px; height: 6px; background: var(--green); border-radius: 50%; }
+
+    .hero-left h1 {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-weight: 900;
+      font-size: clamp(64px, 8vw, 110px);
+      line-height: 0.9;
+      text-transform: uppercase;
+      color: var(--white);
+      margin-bottom: 8px;
+    }
+
+    .hero-left h1 span {
+      color: var(--green);
+    }
+
+    .hero-left .subtitle {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-weight: 700;
+      font-size: clamp(20px, 3vw, 32px);
+      color: var(--gray);
+      text-transform: uppercase;
+      letter-spacing: 4px;
+      margin-bottom: 28px;
+    }
+
+    .hero-left p {
+      font-size: 16px;
+      color: var(--light-gray);
+      line-height: 1.7;
+      max-width: 460px;
+      margin-bottom: 40px;
+    }
+
+    .hero-cta-group {
+      display: flex;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .btn-primary {
+      background: var(--green);
+      color: var(--black);
+      font-family: 'Barlow Condensed', sans-serif;
+      font-weight: 800;
+      font-size: 15px;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      padding: 14px 32px;
+      border: none;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-block;
+      clip-path: polygon(10px 0%, 100% 0%, calc(100% - 10px) 100%, 0% 100%);
+      transition: background 0.2s;
+    }
+
+    .btn-primary:hover { background: #c4f020; }
+
+    .btn-secondary {
+      background: transparent;
+      color: var(--white);
+      font-family: 'Barlow Condensed', sans-serif;
+      font-weight: 700;
+      font-size: 15px;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      padding: 13px 32px;
+      border: 1px solid rgba(255,255,255,0.25);
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-block;
+      clip-path: polygon(10px 0%, 100% 0%, calc(100% - 10px) 100%, 0% 100%);
+      transition: border-color 0.2s, color 0.2s;
+    }
+
+    .btn-secondary:hover { border-color: var(--green); color: var(--green); }
+
+    .hero-right {
+      position: relative;
+      display: flex;
+      justify-content: center;
+    }
+
+    .hero-right img {
+      width: 100%;
+      max-width: 480px;
+      filter: drop-shadow(0 30px 80px rgba(168,212,22,0.2));
+      animation: float 4s ease-in-out infinite;
+    }
+
+    @keyframes float {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-16px); }
+    }
+
+    /* STATS BAR */
+    .stats-bar {
+      background: var(--dark);
+      border-top: 1px solid rgba(168,212,22,0.15);
+      border-bottom: 1px solid rgba(168,212,22,0.15);
+      padding: 32px 40px;
+    }
+
+    .stats-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 0;
+      text-align: center;
+    }
+
+    .stat-item {
+      padding: 8px 20px;
+      border-right: 1px solid rgba(255,255,255,0.08);
+    }
+
+    .stat-item:last-child { border-right: none; }
+
+    .stat-item .num {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-weight: 900;
+      font-size: 40px;
+      color: var(--green);
+      line-height: 1;
+    }
+
+    .stat-item .label {
+      font-size: 12px;
+      color: var(--gray);
+      text-transform: uppercase;
+      letter-spacing: 1.5px;
+      margin-top: 4px;
+    }
+
+    /* PRODUCTS */
+    .products {
+      padding: 100px 40px;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .section-header {
+      text-align: center;
+      margin-bottom: 60px;
+    }
+
+    .section-label {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-weight: 700;
+      font-size: 12px;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: var(--green);
+      margin-bottom: 12px;
+    }
+
+    .section-title {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-weight: 900;
+      font-size: clamp(36px, 5vw, 60px);
+      text-transform: uppercase;
+      line-height: 1;
+    }
+
+    .section-title span { color: var(--green); }
+
+    .products-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px;
+    }
+
+    .product-card {
+      background: var(--card);
+      border: 1px solid rgba(255,255,255,0.06);
+      overflow: hidden;
+      position: relative;
+      transition: border-color 0.3s, transform 0.3s;
+    }
+
+    .product-card:hover {
+      border-color: rgba(168,212,22,0.4);
+      transform: translateY(-4px);
+    }
+
+    .product-card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 3px;
+      background: var(--green);
+    }
+
+    .product-img-wrap {
+      background: #0d0d0d;
+      padding: 40px 30px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 320px;
+    }
+
+    .product-img-wrap img {
+      max-height: 280px;
+      max-width: 100%;
+      object-fit: contain;
+    }
+
+    .product-info {
+      padding: 28px;
+    }
+
+    .product-category {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 2.5px;
+      text-transform: uppercase;
+      color: var(--green);
+      margin-bottom: 8px;
+    }
+
+    .product-name {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-weight: 900;
+      font-size: 32px;
+      text-transform: uppercase;
+      margin-bottom: 12px;
+    }
+
+    .product-desc {
+      font-size: 14px;
+      color: var(--gray);
+      line-height: 1.6;
+      margin-bottom: 20px;
+    }
+
+    .product-features {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .product-features li {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 13px;
+      color: var(--light-gray);
+    }
+
+    .product-features li::before {
+      content: '';
+      width: 6px; height: 6px;
+      background: var(--green);
+      flex-shrink: 0;
+      clip-path: polygon(50% 0%, 100% 50%, 50% 100%, 0% 50%);
+    }
+
+    /* WHY SECTION */
+    .why {
+      background: var(--dark);
+      padding: 100px 40px;
+      border-top: 1px solid rgba(168,212,22,0.1);
+      border-bottom: 1px solid rgba(168,212,22,0.1);
+    }
+
+    .why-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .why-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 24px;
+      margin-top: 60px;
+    }
+
+    .why-card {
+      padding: 32px 24px;
+      border: 1px solid rgba(255,255,255,0.06);
+      background: var(--black);
+      transition: border-color 0.3s;
+    }
+
+    .why-card:hover { border-color: rgba(168,212,22,0.35); }
+
+    .why-icon {
+      width: 48px; height: 48px;
+      background: rgba(168,212,22,0.1);
+      border: 1px solid rgba(168,212,22,0.2);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 20px;
+      font-size: 22px;
+    }
+
+    .why-title {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-weight: 800;
+      font-size: 18px;
+      text-transform: uppercase;
+      margin-bottom: 10px;
+    }
+
+    .why-desc {
+      font-size: 13px;
+      color: var(--gray);
+      line-height: 1.6;
+    }
+
+    /* BRAND SHOWCASE */
+    .showcase {
+      padding: 100px 40px;
+      max-width: 1200px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 80px;
+      align-items: center;
+    }
+
+    .showcase-img img {
+      width: 100%;
+      border: 1px solid rgba(168,212,22,0.1);
+    }
+
+    .showcase-content .section-label { text-align: left; }
+    .showcase-content .section-title { text-align: left; margin-bottom: 24px; }
+
+    .showcase-content p {
+      font-size: 15px;
+      color: var(--light-gray);
+      line-height: 1.8;
+      margin-bottom: 16px;
+    }
+
+    /* CTA SECTION */
+    .cta-section {
+      background: var(--green);
+      padding: 80px 40px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .cta-section::before {
+      content: 'RICH';
+      position: absolute;
+      font-family: 'Barlow Condensed', sans-serif;
+      font-weight: 900;
+      font-size: 280px;
+      color: rgba(0,0,0,0.06);
+      top: 50%; left: 50%;
+      transform: translate(-50%, -50%);
+      pointer-events: none;
+      white-space: nowrap;
+    }
+
+    .cta-section h2 {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-weight: 900;
+      font-size: clamp(40px, 6vw, 72px);
+      text-transform: uppercase;
+      color: var(--black);
+      line-height: 1;
+      margin-bottom: 16px;
+      position: relative;
+    }
+
+    .cta-section p {
+      font-size: 16px;
+      color: rgba(0,0,0,0.65);
+      margin-bottom: 40px;
+      position: relative;
+    }
+
+    .cta-section .btn-dark {
+      background: var(--black);
+      color: var(--green);
+      font-family: 'Barlow Condensed', sans-serif;
+      font-weight: 800;
+      font-size: 16px;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      padding: 16px 40px;
+      border: none;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-block;
+      clip-path: polygon(12px 0%, 100% 0%, calc(100% - 12px) 100%, 0% 100%);
+      transition: background 0.2s;
+      position: relative;
+    }
+
+    .cta-section .btn-dark:hover { background: #1a1a1a; }
+
+    /* FOOTER */
+    footer {
+      background: var(--dark);
+      padding: 40px;
+      border-top: 1px solid rgba(255,255,255,0.06);
+    }
+
+    .footer-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 20px;
+    }
+
+    .footer-inner img { height: 36px; width: auto; }
+
+    .footer-copy {
+      font-size: 13px;
+      color: var(--gray);
+    }
+
+    .footer-copy span { color: var(--green); }
+
+    /* RESPONSIVE */
+    @media (max-width: 900px) {
+      nav { padding: 14px 20px; }
+      nav .nav-tagline { display: none; }
+
+      .hero { padding: 100px 20px 60px; }
+      .hero-content { grid-template-columns: 1fr; gap: 40px; }
+      .hero-right { order: -1; }
+      .hero-right img { max-width: 320px; }
+
+      .stats-inner { grid-template-columns: repeat(2, 1fr); }
+      .stat-item:nth-child(2) { border-right: none; }
+      .stat-item:nth-child(3) { border-right: 1px solid rgba(255,255,255,0.08); }
+      .stat-item:nth-child(3), .stat-item:nth-child(4) { border-top: 1px solid rgba(255,255,255,0.08); }
+
+      .products { padding: 60px 20px; }
+      .products-grid { grid-template-columns: 1fr; }
+
+      .why { padding: 60px 20px; }
+      .why-grid { grid-template-columns: 1fr 1fr; }
+
+      .showcase { padding: 60px 20px; grid-template-columns: 1fr; gap: 40px; }
+
+      .cta-section { padding: 60px 20px; }
+      footer { padding: 30px 20px; }
+      .footer-inner { flex-direction: column; align-items: flex-start; }
+    }
+
+    @media (max-width: 480px) {
+      .why-grid { grid-template-columns: 1fr; }
+      .hero-cta-group { flex-direction: column; }
+      .btn-primary, .btn-secondary { text-align: center; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav>
+    <img src="assets/logo.png" alt="RICH Logo" class="nav-logo" />
+    <div class="nav-tagline">
+      <img src="assets/tagline.png" alt="Technician Approved" />
+    </div>
+    <a href="#produk" class="nav-cta">Lihat Produk</a>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-content">
+      <div class="hero-left">
+        <div class="badge">
+          <span></span>
+          Sparepart HP Premium
+        </div>
+        <h1><span>RICH</span><br>PREMIUM</h1>
+        <p class="subtitle">Technician Approved</p>
+        <p>Sparepart HP berkualitas tinggi yang telah teruji dan direkomendasikan oleh para teknisi profesional. Performa terbaik, perlindungan maksimal.</p>
+        <div class="hero-cta-group">
+          <a href="#produk" class="btn-primary">Lihat Produk</a>
+          <a href="#keunggulan" class="btn-secondary">Keunggulan Kami</a>
+        </div>
+      </div>
+      <div class="hero-right">
+        <img src="assets/battery-product.png" alt="RICH Battery Premium Sparepart HP" />
+      </div>
+    </div>
+  </section>
+
+  <!-- STATS -->
+  <div class="stats-bar">
+    <div class="stats-inner">
+      <div class="stat-item">
+        <div class="num">100%</div>
+        <div class="label">Original Capacity</div>
+      </div>
+      <div class="stat-item">
+        <div class="num">4x</div>
+        <div class="label">IC Protection</div>
+      </div>
+      <div class="stat-item">
+        <div class="num">Certified</div>
+        <div class="label">Safe & Tested</div>
+      </div>
+      <div class="stat-item">
+        <div class="num">HD+</div>
+        <div class="label">LCD Definition</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- PRODUCTS -->
+  <section class="products" id="produk">
+    <div class="section-header">
+      <p class="section-label">Lini Produk Kami</p>
+      <h2 class="section-title">RICH <span>PREMIUM</span><br>SPAREPART</h2>
+    </div>
+    <div class="products-grid">
+
+      <!-- Battery -->
+      <div class="product-card">
+        <div class="product-img-wrap">
+          <img src="assets/battery-product.png" alt="RICH Battery Premium dengan kemasan hijau hitam" />
+        </div>
+        <div class="product-info">
+          <p class="product-category">RICH Battery</p>
+          <h3 class="product-name">Battery<br>Premium</h3>
+          <p class="product-desc">Baterai pengganti berkualitas tinggi dengan kapasitas 100% dan teknologi perlindungan ganda untuk performa pengisian maksimal.</p>
+          <ul class="product-features">
+            <li>Super Fast Charging Support</li>
+            <li>Battery Health Protection</li>
+            <li>Certified Safe & Tested</li>
+            <li>Double Power Smart 2 IC Protection</li>
+            <li>100% Capacity</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- LCD -->
+      <div class="product-card">
+        <div class="product-img-wrap">
+          <img src="assets/lcd-product.png" alt="RICH LCD High Definition Plus kemasan hitam hijau" />
+        </div>
+        <div class="product-info">
+          <p class="product-category">RICH LCD</p>
+          <h3 class="product-name">LCD High<br>Definition+</h3>
+          <p class="product-desc">Layar pengganti dengan kualitas tampilan High Definition Plus. Warna akurat, sentuhan responsif, sesuai standar teknisi profesional.</p>
+          <ul class="product-features">
+            <li>High Definition+ Display</li>
+            <li>True Color Accuracy</li>
+            <li>Responsive Touch Screen</li>
+            <li>Technician Grade Quality</li>
+            <li>Certified & Tested</li>
+          </ul>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- WHY -->
+  <section class="why" id="keunggulan">
+    <div class="why-inner">
+      <div class="section-header">
+        <p class="section-label">Mengapa Memilih RICH</p>
+        <h2 class="section-title">KEUNGGULAN <span>KAMI</span></h2>
+      </div>
+      <div class="why-grid">
+        <div class="why-card">
+          <div class="why-icon">⚡</div>
+          <h4 class="why-title">Super Fast Charging</h4>
+          <p class="why-desc">Mendukung protokol pengisian cepat untuk waktu charge yang lebih singkat tanpa mengorbankan kesehatan baterai.</p>
+        </div>
+        <div class="why-card">
+          <div class="why-icon">🛡️</div>
+          <h4 class="why-title">Battery Health Protection</h4>
+          <p class="why-desc">Teknologi cerdas yang memantau dan menjaga kesehatan baterai secara otomatis untuk umur panjang.</p>
+        </div>
+        <div class="why-card">
+          <div class="why-icon">✅</div>
+          <h4 class="why-title">Certified Safe & Tested</h4>
+          <p class="why-desc">Setiap produk telah melalui pengujian ketat dan mendapat sertifikasi keamanan sebelum sampai ke tangan teknisi.</p>
+        </div>
+        <div class="why-card">
+          <div class="why-icon">🔋</div>
+          <h4 class="why-title">Double Power Smart 2 IC</h4>
+          <p class="why-desc">Perlindungan IC ganda bekerja bersamaan untuk mencegah overcharge dan overheating secara maksimal.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SHOWCASE -->
+  <section class="showcase">
+    <div class="showcase-img">
+      <img src="assets/battery-hand.png" alt="RICH Battery Premium dipegang menunjukkan kemasan depan" />
+    </div>
+    <div class="showcase-content">
+      <p class="section-label">Dipercaya Teknisi</p>
+      <h2 class="section-title">KUALITAS YANG<br><span>TERBUKTI</span></h2>
+      <p>RICH hadir sebagai solusi sparepart HP premium yang dirancang khusus memenuhi standar para teknisi profesional. Setiap produk didesain dengan detail presisi tinggi.</p>
+      <p>Dari battery hingga LCD, semua lini produk RICH melewati proses quality control ketat — sehingga teknisi bisa bekerja dengan percaya diri dan pelanggan puas.</p>
+      <a href="#kontak" class="btn-primary" style="margin-top: 16px; display: inline-block;">Hubungi Kami</a>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="cta-section" id="kontak">
+    <h2>SIAP UPGRADE<br>SPAREPART HP?</h2>
+    <p>Dapatkan produk RICH Premium di distributor resmi kami.</p>
+    <a href="https://wa.me/62" class="btn-dark">Hubungi via WhatsApp</a>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-inner">
+      <img src="assets/logo.png" alt="RICH Logo" />
+      <p class="footer-copy">© 2025 <span>RICH</span> Premium Sparepart. Technician Approved.</p>
+    </div>
+  </footer>
+
+</body>
+</html>
